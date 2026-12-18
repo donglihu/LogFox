@@ -1,6 +1,7 @@
 package com.f0x1d.logfox.feature.mcp.server
 
 import android.app.Notification
+import android.app.Service
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -33,7 +34,7 @@ class McpServiceController @Inject constructor(
         foregroundStarted = false
     }
 
-    fun startForeground(service: Context) {
+    fun startForeground(service: Service) {
         if (foregroundStarted) return
 
         runCatching {
