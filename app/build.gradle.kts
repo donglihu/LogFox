@@ -78,7 +78,7 @@ dependencies {
     implementation(projects.feature.setup.impl)
     implementation(projects.feature.setup.presentation)
 
-    implementation(projects.feature.mcp.server)
+    implementation(projects.feature.mcpServer)
 
     implementation(libs.timber)
     implementation(libs.gson)
