@@ -1,0 +1,73 @@
+name: Build APK (no secrets)
+
+# Builds the release APK with zero repository secrets.
+# Upstream build_apk_job.yml pulls a signing repository with a token secret,
+# which a fresh fork does not have. This project has no signingConfig, so plain
+# assembleRelease already produces the APK. This workflow skips that dependency.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+      - 'feature/**'
+
+jobs:
+  build:
+    name: Assemble release
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Version from latest tag
+        id: version
+        run: |
+          set -euo pipefail
+          if TAG=$(git describe --tags --abbrev=0 2>/dev/null); then
+            VERSION_CODE="${TAG##*-}"
+          else
+            VERSION_CODE="1"
+          fi
+          VERSION_NAME="${GITHUB_SHA::7}-mcp"
+          echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+          echo "building $VERSION_NAME ($VERSION_CODE)"
+
+      - name: Assemble release
+        run: ./gradlew :app:assembleRelease --stacktrace --no-daemon
+        env:
+          VERSION_NAME: ${{ steps.version.outputs.version_name }}
+          VERSION_CODE: ${{ steps.version.outputs.version_code }}
+
+      - name: Collect APK
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          find app/build/outputs/apk -name '*.apk' -print || true
+          APK=$(find app/build/outputs/apk -name '*.apk' | head -1)
+          test -n "$APK"
+          cp "$APK" out/
+          ls -la out/
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: logfox-apk
+          path: out/*.apk
+          if-no-files-found: error
+          retention-days: 30
