@@ -179,4 +179,5 @@
     <string name="monet" translatable="false">Monet</string>
     <string name="share_logs">Share logs</string>
     <string name="case_sensitive">Case sensitive</string>
+    <string name="mcp_server">MCP server</string>
 </resources>

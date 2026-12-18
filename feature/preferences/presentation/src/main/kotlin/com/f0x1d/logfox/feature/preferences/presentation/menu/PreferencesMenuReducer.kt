@@ -32,6 +32,10 @@ internal class PreferencesMenuReducer @Inject constructor(private val timberLogF
             state.withSideEffects(PreferencesMenuSideEffect.NavigateToLinks)
         }
 
+        is PreferencesMenuCommand.McpSettingsClicked -> {
+            state.withSideEffects(PreferencesMenuSideEffect.NavigateToMcpSettings)
+        }
+
         is PreferencesMenuCommand.ShareLogsClicked -> {
             state.withSideEffects(PreferencesMenuSideEffect.ShareLogs(timberLogFile))
         }

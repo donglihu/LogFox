@@ -30,6 +30,10 @@
             android:key="pref_settings_links"
             android:icon="@drawable/ic_add_link" />
         <Preference
+            android:title="@string/mcp_server"
+            android:key="pref_settings_mcp"
+            android:icon="@drawable/ic_settings_service" />
+        <Preference
             android:title="1.0.0 (1)"
             android:key="pref_settings_app_version"
             android:icon="@drawable/ic_settings_info"

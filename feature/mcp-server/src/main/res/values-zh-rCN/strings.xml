@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mcp_enabled_title">向 AI 客户端提供日志</string>
+    <string name="mcp_stopped">已停止</string>
+    <string name="mcp_running">正在监听端口 %1$d</string>
+    <string name="mcp_port_title">端口</string>
+    <string name="mcp_access">AI 接入</string>
+    <string name="mcp_endpoint_title">接入地址</string>
+    <string name="mcp_endpoint_value">http://&lt;设备IP&gt;:%1$d/mcp</string>
+    <string name="mcp_endpoint_value_default">http://&lt;设备IP&gt;:8736/mcp</string>
+    <string name="mcp_token_title">令牌</string>
+    <string name="mcp_token_hint">首次启动时自动生成</string>
+</resources>

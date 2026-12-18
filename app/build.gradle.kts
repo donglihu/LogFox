@@ -78,6 +78,8 @@ dependencies {
     implementation(projects.feature.setup.impl)
     implementation(projects.feature.setup.presentation)
 
+    implementation(projects.feature.mcp.server)
+
     implementation(libs.timber)
     implementation(libs.gson)
     implementation(libs.viewpump)

@@ -6,5 +6,6 @@ internal sealed interface PreferencesMenuCommand {
     data object CrashesSettingsClicked : PreferencesMenuCommand
     data object NotificationsSettingsClicked : PreferencesMenuCommand
     data object LinksClicked : PreferencesMenuCommand
+    data object McpSettingsClicked : PreferencesMenuCommand
     data object ShareLogsClicked : PreferencesMenuCommand
 }

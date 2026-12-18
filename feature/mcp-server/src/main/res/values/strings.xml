@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mcp_enabled_title">Serve logs to AI clients</string>
+    <string name="mcp_stopped">Stopped</string>
+    <string name="mcp_running">Listening on port %1$d</string>
+    <string name="mcp_port_title">Port</string>
+    <string name="mcp_access">AI access</string>
+    <string name="mcp_endpoint_title">Endpoint URL</string>
+    <string name="mcp_endpoint_value">http://&lt;device-ip&gt;:%1$d/mcp</string>
+    <string name="mcp_endpoint_value_default">http://&lt;device-ip&gt;:8736/mcp</string>
+    <string name="mcp_token_title">Token</string>
+    <string name="mcp_token_hint">Generated automatically on first start</string>
+</resources>

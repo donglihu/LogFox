@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory
+        android:title="@string/mcp_server"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            android:key="pref_mcp_enabled"
+            android:title="@string/mcp_enabled_title"
+            android:summary="@string/mcp_stopped"
+            android:defaultValue="false"
+            app:singleLineTitle="false"
+            app:iconSpaceReserved="false" />
+
+        <EditTextPreference
+            android:key="pref_mcp_port"
+            android:title="@string/mcp_port_title"
+            android:summary="8736"
+            android:defaultValue="8736"
+            android:dialogTitle="@string/mcp_port_title"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/mcp_access"
+        app:iconSpaceReserved="false"
+        app:allowDividerAbove="false">
+
+        <Preference
+            android:key="pref_mcp_endpoint"
+            android:title="@string/mcp_endpoint_title"
+            android:summary="@string/mcp_endpoint_value_default" />
+
+        <Preference
+            android:key="pref_mcp_token"
+            android:title="@string/mcp_token_title"
+            android:summary="@string/mcp_token_hint" />
+    </PreferenceCategory>
+</PreferenceScreen>

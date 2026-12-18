@@ -55,6 +55,10 @@ internal class PreferencesMenuFragment :
             send(PreferencesMenuCommand.LinksClicked)
             true
         }
+        findPreference<Preference>("pref_settings_mcp")?.setOnPreferenceClickListener {
+            send(PreferencesMenuCommand.McpSettingsClicked)
+            true
+        }
         findPreference<Preference>("pref_settings_share_logs")?.setOnPreferenceClickListener {
             send(PreferencesMenuCommand.ShareLogsClicked)
             true
@@ -116,6 +120,12 @@ internal class PreferencesMenuFragment :
             is PreferencesMenuSideEffect.NavigateToLinks -> {
                 findNavController().navigate(
                     Directions.action_settingsMenuFragment_to_settingsLinksFragment,
+                )
+            }
+
+            is PreferencesMenuSideEffect.NavigateToMcpSettings -> {
+                findNavController().navigate(
+                    Directions.action_settingsMenuFragment_to_settingsMcpFragment,
                 )
             }
 

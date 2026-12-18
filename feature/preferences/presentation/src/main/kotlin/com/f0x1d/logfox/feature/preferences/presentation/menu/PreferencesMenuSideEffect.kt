@@ -9,5 +9,6 @@ internal sealed interface PreferencesMenuSideEffect {
     data object NavigateToCrashesSettings : PreferencesMenuSideEffect
     data object NavigateToNotificationsSettings : PreferencesMenuSideEffect
     data object NavigateToLinks : PreferencesMenuSideEffect
+    data object NavigateToMcpSettings : PreferencesMenuSideEffect
     data class ShareLogs(val file: File) : PreferencesMenuSideEffect
 }
