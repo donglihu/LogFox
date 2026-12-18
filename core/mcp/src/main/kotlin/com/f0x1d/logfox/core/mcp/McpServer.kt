@@ -175,14 +175,14 @@ class McpServer(
 
 class McpException(val code: Int, val text: String) : Exception(text)
 
-internal fun JsonObject.stringOrNull(name: String): String? =
+fun JsonObject.stringOrNull(name: String): String? =
     get(name)?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }?.asString
 
-internal fun JsonObject.objectOrNull(name: String): JsonObject? =
+fun JsonObject.objectOrNull(name: String): JsonObject? =
     get(name)?.takeIf { it.isJsonObject }?.asJsonObject
 
-internal fun JsonObject.intOrNull(name: String): Int? =
+fun JsonObject.intOrNull(name: String): Int? =
     get(name)?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }?.asInt
 
-internal fun JsonObject.boolOrNull(name: String): Boolean? =
+fun JsonObject.boolOrNull(name: String): Boolean? =
     get(name)?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isBoolean }?.asBoolean
