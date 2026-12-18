@@ -22,3 +22,12 @@
 
 -keep,allowobfuscation,allowshrinking class com.google.gson.reflect.TypeToken
 -keep,allowobfuscation,allowshrinking class * extends com.google.gson.reflect.TypeToken
+
+# MCP server: components referenced by name from the manifest and the
+# navigation graph, so their names must survive shrinking.
+-keep class com.f0x1d.logfox.feature.mcp.server.McpService { *; }
+-keep class com.f0x1d.logfox.feature.mcp.server.McpPreferencesFragment { *; }
+
+# Tool definitions are plain data handed to JSON serialization.
+-keepclassmembers class com.f0x1d.logfox.core.mcp.** { *; }
+-keep class com.f0x1d.logfox.feature.mcp.server.McpServerConfig { *; }
