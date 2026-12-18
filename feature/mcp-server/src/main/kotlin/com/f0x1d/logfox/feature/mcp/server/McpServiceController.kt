@@ -6,6 +6,8 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
+import android.content.pm.ServiceInfo
+import android.os.Build
 import androidx.core.app.NotificationCompat
 import dagger.hilt.android.qualifiers.ApplicationContext
 import timber.log.Timber
@@ -39,7 +41,26 @@ class McpServiceController @Inject constructor(
 
         runCatching {
             ensureChannel()
-            service.startForeground(NOTIFICATION_ID, buildNotification())
+            val notification = buildNotification()
+
+            // startForeground(id, notification, type) exists since API 29, but
+            // the specialUse type constant only since API 34.
+            if (Build.VERSION.SDK_INT >= 34) {
+                service.startForeground(
+                    NOTIFICATION_ID,
+                    notification,
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE,
+                )
+            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                service.startForeground(
+                    NOTIFICATION_ID,
+                    notification,
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_NONE,
+                )
+            } else {
+                service.startForeground(NOTIFICATION_ID, notification)
+            }
+
             foregroundStarted = true
         }.onFailure { throwable ->
             Timber.w(throwable, "Unable to enter foreground")
